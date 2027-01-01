@@ -3,23 +3,23 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-        <title>ERAKY ADV — محمد العراقي | تصميم تعليمي احترافي</title>
-        <meta name="description" content="محمد العراقي (ERAKY ADV) — تصميم أغلفة كتب ومذكرات، سوشيال ميديا للمدرسين، شهادات تقدير، صور مصغرة ليوتيوب، ولوجوهات وهويات بصرية في سوق التعليم العراقي منذ 2024.">
+        <title>ERAKY ADV — إبراهيم العراقي | تصميم تعليمي احترافي</title>
+        <meta name="description" content="إبراهيم العراقي (ERAKY ADV) — تصميم أغلفة كتب وملازم، سوشيال ميديا للمدرسين، شهادات تقدير، صور مصغرة ليوتيوب، وشعارات وهويات بصرية في سوق التعليم العراقي منذ 2024.">
         <meta name="theme-color" content="#1a1a1c">
         <link rel="icon" type="image/png" href="assets/img/favicon.png">
         <link rel="apple-touch-icon" href="assets/img/favicon.png">
         <link rel="preload" as="image" href="assets/img/Portrait.webp">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="ERAKY ADV">
-        <meta property="og:title" content="ERAKY ADV — محمد العراقي | BE BRAND .. NOT TREND">
-        <meta property="og:description" content="أغلفة كتب ومذكرات، تصميمات سوشيال ميديا، شهادات تقدير، صور مصغرة ليوتيوب، وهويات بصرية للمدرسين والسناتر منذ 2019.">
+        <meta property="og:title" content="ERAKY ADV — إبراهيم العراقي | BE BRAND .. NOT TREND">
+        <meta property="og:description" content="أغلفة كتب وملازم، تصاميم سوشيال ميديا، شهادات تقدير، صور مصغرة ليوتيوب، وهويات بصرية للمدرسين والمعاهد منذ 2024.">
         <meta property="og:url" content="https://erakyadv.github.io/">
         <meta property="og:image" content="https://erakyadv.github.io/assets/img/og-cover.jpg">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="ERAKY ADV — محمد العراقي">
-        <meta name="twitter:description" content="تصميم تعليمي احترافي للمدرسين والسناتر منذ 2019 — BE BRAND .. NOT TREND">
+        <meta name="twitter:title" content="ERAKY ADV — إبراهيم العراقي">
+        <meta name="twitter:description" content="تصميم تعليمي احترافي للمدرسين والمعاهد منذ 2024 — BE BRAND .. NOT TREND">
         <meta name="twitter:image" content="https://erakyadv.github.io/assets/img/og-cover.jpg">
         <style>
             :root {
@@ -4749,6 +4749,73 @@
     }
 }
 </style>
+        <style id="work-kinds-css">
+            /* Separate book-cover and study-note portfolios. */
+            .work-kinds {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 26px;
+                max-width: 640px;
+            }
+            .work-kind {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 6px 12px;
+                min-width: 0;
+                min-height: 60px;
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                background: var(--bg2);
+                color: var(--fg);
+                padding: 12px;
+                font: inherit;
+                font-size: 1.18rem;
+                font-weight: 700;
+                line-height: 1.45;
+                cursor: pointer;
+            }
+            .work-kind:hover { border-color: var(--accent); }
+            .work-kind:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+            .work-kind[aria-pressed="true"] {
+                color: var(--on-accent);
+                border-color: var(--accent);
+                background: linear-gradient(135deg,#ffe07a,var(--accent) 50%,#f0a800);
+                box-shadow: 0 10px 24px -14px rgba(255,198,26,.8);
+            }
+            .work-kind-soon {
+                color: var(--accent-text);
+                font-size: .72rem;
+                font-weight: 600;
+                line-height: 1.5;
+                border: 1px solid currentColor;
+                border-radius: 999px;
+                padding: 2px 7px;
+            }
+            .work-kind[aria-pressed="true"] .work-kind-soon { color: var(--on-accent); }
+            .work-coming-soon {
+                display: grid;
+                place-items: center;
+                min-height: clamp(170px,27vw,300px);
+                border: 1px solid var(--line);
+                border-radius: 24px;
+                background: radial-gradient(ellipse at center,rgba(255,198,26,.13),transparent 75%),var(--bg2);
+                padding: 24px;
+                text-align: center;
+            }
+            .work-soon-label {
+                font-size: clamp(2rem,6vw,3.6rem);
+                color: var(--accent-text);
+                font-weight: 700;
+                line-height: 1.4;
+            }
+            @media (max-width: 520px) {
+                .work-kinds { gap: 8px; margin-bottom: 20px; }
+                .work-kind { font-size: 1rem; padding: 10px 6px; min-height: 72px; border-radius: 15px; }
+            }
+        </style>
     </head>
     <body>
         <div id="root">
@@ -4772,7 +4839,7 @@
                             <span class="en">About</span>
                         </a>
                         <a class="btn primary" href="#contact">
-                            <span class="ar">تواصل معي</span>
+                            <span class="ar">تواصل وياي</span>
                             <span class="en">Contact</span>
                         </a>
                         <button class="btn lang snd" id="themeBtn" type="button" aria-label="Theme / الوضع" title="الوضع الفاتح / الداكن · Light / Dark">
@@ -4818,7 +4885,7 @@
                             </h1>
                             <div class="tagline" dir="ltr">BE BRAND .. NOT TREND</div>
                             <p class="lead">
-                                <span class="ar">أغلفة كتب ومذكرات وتصميمات سوشيال وشهادات تقدير للمدرسين والسناتر، بخبرة في سوق التعليم العراقي منذ 2024.</span>
+                                <span class="ar">أغلفة كتب وملازم وتصاميم سوشيال وشهادات تقدير للمدرسين والمعاهد، بخبرة في سوق التعليم العراقي منذ 2024.</span>
                                 <span class="en">Book covers, study notes, social media designs and appreciation certificates for teachers and learning centers, working in the Iraqian education market since 2019.</span>
                             </p>
                             <div class="cta">
@@ -4917,11 +4984,11 @@
                     <section id="meet">
                         <div class="sec-head">
                             <span class="eyebrow">
-                                <span class="ar">مين ورا الشغل</span>
+                                <span class="ar">منو ورا الشغل</span>
                                 <span class="en">Behind the work</span>
                             </span>
                             <h2 class="tag-h">
-                                <span class="ar">اتعرّف على عراقي</span>
+                                <span class="ar">تعرّف على عراقي</span>
                                 <span class="en">Meet Eraky</span>
                             </h2>
                         </div>
@@ -4970,6 +5037,16 @@
                                 <span class="en">Work from the latest season</span>
                             </h2>
                         </div>
+                        <div class="work-kinds" role="group" aria-label="معرض الأعمال / Portfolio categories">
+                            <button class="work-kind" type="button" data-work-kind="covers" aria-pressed="true" aria-controls="work-covers">
+                                <span class="ar">أغلفة الملازم</span><span class="en">Book covers</span>
+                            </button>
+                            <button class="work-kind" type="button" data-work-kind="notes" aria-pressed="false" aria-controls="work-notes">
+                                <span class="ar">تصميم الملازم</span><span class="en">Study note design</span>
+                                <small class="work-kind-soon"><span class="ar">قريباً</span><span class="en">Coming soon</span></small>
+                            </button>
+                        </div>
+                        <div id="work-covers">
                         <div class="chips" role="group" aria-label="filter">
                             <button class="chip" type="button" data-f="all" aria-pressed="true">
                                 <span class="ar">الكل</span>
@@ -5051,6 +5128,10 @@
                                 </svg>
                             </a>
                         </div>
+                        </div>
+                        <div id="work-notes" class="work-coming-soon" hidden>
+                            <div class="work-soon-label"><span class="ar">قريباً</span><span class="en">Coming soon</span></div>
+                        </div>
                     </section>
                     <section id="process">
                         <div class="sec-head">
@@ -5059,7 +5140,7 @@
                                 <span class="en">How it works</span>
                             </span>
                             <h2 class="tag-h">
-                                <span class="ar">شلون بشتغل وياك</span>
+                                <span class="ar">شلون أشتغل وياك</span>
                                 <span class="en">How I work with you</span>
                             </h2>
                         </div>
@@ -5067,11 +5148,11 @@
                             <div class="step">
                                 <span class="no">01</span>
                                 <h3>
-                                    <span class="ar">تبعت طلبك</span>
+                                    <span class="ar">تدز طلبك</span>
                                     <span class="en">Send your request</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">ابعتلي اسم الكتاب أو الصفحة وأي ألوان أو أمثلة تعجبك على واتساب.</span>
+                                    <span class="ar">دزلي اسم الكتاب أو الصفحة وأي ألوان أو أمثلة تعجبك عالواتساب.</span>
                                     <span class="en">Message me the book or page and any colors or examples you like on WhatsApp.</span>
                                 </p>
                             </div>
@@ -5082,7 +5163,7 @@
                                     <span class="en">Agree on the idea</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">أقترح اتجاه التصميم ونتفق على التفاصيل قبل ما أبدأ.</span>
+                                    <span class="ar">أقترح عليك فكرة التصميم ونتفق على التفاصيل قبل لا أبدي.</span>
                                     <span class="en">I suggest a design direction and we settle the details before I start.</span>
                                 </p>
                             </div>
@@ -5093,7 +5174,7 @@
                                     <span class="en">I design it</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">أشتغل على التصميم وأبعتلك نسخة تراجعها.</span>
+                                    <span class="ar">أشتغل على التصميم وأدزلك نسخة حتى تراجعها.</span>
                                     <span class="en">I work on the design and send you a version to review.</span>
                                 </p>
                             </div>
@@ -5150,7 +5231,7 @@
                                     <span class="en">Book covers</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">غلاف أمامي وخلفي بهوية تميّز كتاب المدرّس بين عشرات الكتب على الرف.</span>
+                                    <span class="ar">غلاف أمامي وخلفي بهوية تخلّي كتاب المدرّس يتميّز بين عشرات الكتب على الرف.</span>
                                     <span class="en">Front and back covers that make a teacher's book stand out on a crowded shelf.</span>
                                 </p>
                             </li>
@@ -5162,12 +5243,12 @@
                                     </svg>
                                 </span>
                                 <h3>
-                                    <span class="ar">المذكرات</span>
-                                    <span class="en">Study notes</span>
+                                    <span class="ar">تصميم الملازم</span>
+                                    <span class="en">Study note design</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">تصميم المذكرات من الغلاف إلى الصفحات الداخلية بشكل منظم وسهل القراءة.</span>
-                                    <span class="en">Study notes designed from cover to inner pages, clean and easy to read.</span>
+                                    <span class="ar">قريباً</span>
+                                    <span class="en">Coming soon</span>
                                 </p>
                             </li>
                             <li>
@@ -5208,7 +5289,7 @@
                                     </svg>
                                 </span>
                                 <h3>
-                                    <span class="ar">اللوجو والهوية البصرية</span>
+                                    <span class="ar">الشعار والهوية البصرية</span>
                                     <span class="en">Logo and brand identity</span>
                                 </h3>
                                 <p>
@@ -5256,7 +5337,7 @@
                                     <span class="en">Out-of-the-box ideas</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">أفكار مختلفة بتميّزك عن باقي السوق، وتخلّي شغلك ينفع يتشاف من أول نظرة.</span>
+                                    <span class="ar">أفكار مختلفة تميّزك عن الباقين بالسوق، وتخلّي شغلك يلفت النظر من أول لحظة.</span>
                                     <span class="en">Different ideas that set you apart from the rest of the market and get your work noticed at first glance.</span>
                                 </p>
                             </div>
@@ -5271,7 +5352,7 @@
                                     <span class="en">Fast delivery, high quality</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">التزام بالمواعيد من غير ما الجودة تتأثر، وتسليم الملفات جاهزة للاستخدام.</span>
+                                    <span class="ar">ألتزم بالمواعيد بدون ما تتأثر الجودة، وأسلّمك الملفات جاهزة للاستخدام.</span>
                                     <span class="en">On-time delivery without compromising quality, with files ready to use.</span>
                                 </p>
                             </div>
@@ -5287,7 +5368,7 @@
                                     <span class="en">Competitive prices</span>
                                 </h3>
                                 <p>
-                                    <span class="ar">أسعار منافسة جدًا بالنسبة للجودة اللي هتاخدها.</span>
+                                    <span class="ar">أسعار منافسة كلش مقارنة بالجودة اللي راح تحصل عليها.</span>
                                     <span class="en">Very competitive prices for the quality you get.</span>
                                 </p>
                             </div>
@@ -5316,16 +5397,16 @@
                                     <span class="en">Ibrahim El Eraky</span>
                                 </h2>
                                 <p>
-                                    <span class="ar">أنا محمد العراقي، مصمم جرافيك ومؤسس ERAKY ADV في بغداد. بدأت الشغل في أبريل 2024 وتخصصت في التصميم التعليمي، وبقيت أعرف إن الكتاب أو الصفحة اللي بتتصمم صح بتفرق في اختيار الطالب وولي الأمر من أول نظرة.</span>
+                                    <span class="ar">آني محمد العراقي، مصمم جرافيك ومؤسس ERAKY ADV ببغداد. بديت أشتغل بشهر نيسان 2024 وتخصصت بالتصميم التعليمي، وعرفت إن الكتاب أو الصفحة إذا تصميمها مضبوط، تفرق باختيار الطالب وولي الأمر من أول نظرة.</span>
                                     <span class="en">I'm Ibrahim El Eraky, a graphic designer and the founder of ERAKY ADV in Baghdad. I started in April 2019 and focused on educational design, because a well-designed book or page decides what students and parents choose at first glance.</span>
                                 </p>
                                 <p>
-                                    <span class="ar">بشتغل على مدار مواسم الدراسة الالعراقية كلها، وبصمم أغلفة الكتب والمذكرات، وتصميمات السوشيال ميديا وإعلانات المدرسين، والصور المصغرة لليوتيوب، وشهادات تقدير الطلاب المتفوقين، وكمان لوجوهات وهويات بصرية كاملة للمدرسين والسناتر. كل مدرس بنبني له أسلوب ثابت يتعرف عليه الطلاب في كل مكان.</span>
+                                    <span class="ar">أشتغل بكل المواسم الدراسية بالعراق، وأصمّم أغلفة الكتب والملازم، وتصاميم السوشيال ميديا وإعلانات المدرسين، والصور المصغّرة لليوتيوب، وشهادات تقدير الطلاب المتفوقين، وهمّ أصمّم شعارات وهويات بصرية كاملة للمدرسين والمعاهد. كل مدرّس أسوّيله ستايل خاص وثابت حتى الطلاب يعرفوه وين ما يشوفون تصاميمه.</span>
                                     <span class="en">I work through every Iraqian school season, designing book covers and study notes, social media designs and ads for teachers, YouTube thumbnails, appreciation certificates for top students, and full logos and brand identities for teachers and learning centers. Each teacher gets one consistent style that students recognize everywhere.</span>
                                 </p>
                                 <p>
                                     <span class="ar">
-                                        بستخدم Photoshop وIllustrator، وبدمج معاهم أدوات الذكاء الاصطناعي عشان أسلّم شغل أسرع بنفس الجودة وبأفكار مختلفة خارج المألوف. وشعاري في كل شغلة: <bdi dir="ltr" style="white-space:nowrap">BE BRAND .. NOT TREND</bdi>
+                                        أستخدم Photoshop وIllustrator، وأدمج وياهن أدوات الذكاء الاصطناعي حتى أسلّم شغل أسرع بنفس الجودة وبأفكار مختلفة عن المألوف. وشعاري بكل شغلة: <bdi dir="ltr" style="white-space:nowrap">BE BRAND .. NOT TREND</bdi>
                                     </span>
                                     <span class="en">I use Photoshop and Illustrator, alongside AI tools, to deliver faster at the same quality and with ideas outside the usual. My rule in every project: BE BRAND .. NOT TREND.</span>
                                 </p>
@@ -5337,7 +5418,7 @@
                                         <span class="en">AI tools</span>
                                     </li>
                                     <li>
-                                        <span class="ar">منذ 2019</span>
+                                        <span class="ar">منذ 2024</span>
                                         <span class="en">Since 2019</span>
                                     </li>
                                 </ul>
@@ -5351,7 +5432,7 @@
                                 <span class="en">Order your design</span>
                             </span>
                             <h2 class="tag-h wrap-ok">
-                                <span class="ar">املا البيانات وابعتها واتساب</span>
+                                <span class="ar">عبّي البيانات ودزّها عالواتساب</span>
                                 <span class="en">Fill in the details and send on WhatsApp</span>
                             </h2>
                         </div>
@@ -5387,7 +5468,7 @@
                                     <label>
                                         <input type="radio" name="otype" value="logo">
                                         <span class="o">
-                                            <span class="ar">لوجو</span>
+                                            <span class="ar">شعار</span>
                                             <span class="en">Logo</span>
                                         </span>
                                     </label>
@@ -5416,7 +5497,7 @@
                             </div>
                             <div>
                                 <label class="fl" for="oPhone">
-                                    <span class="ar">رقم التليفون</span>
+                                    <span class="ar">رقم الموبايل</span>
                                     <span class="en">Phone number</span>
                                     <span class="req">*</span>
                                 </label>
@@ -5431,7 +5512,7 @@
                             </div>
                             <div class="full act">
                                 <button class="btn primary" type="submit">
-                                    <span class="ar">إرسال على واتساب</span>
+                                    <span class="ar">إرسال عالواتساب</span>
                                     <span class="en">Send on WhatsApp</span>
                                 </button>
                                 <span class="err" id="oErr" role="alert"></span>
@@ -5510,7 +5591,7 @@
     <div class="pay-note">
         <p>
             <span class="ar">
-                حوّل المبلغ وأرسل صورة التحويل على واتساب لتأكيد طلبك.
+                حوّل المبلغ ودز صورة التحويل عالواتساب حتى تأكّد طلبك.
             </span>
             <span class="en">
                 Send the deposit, then share the transfer screenshot on WhatsApp to confirm your order.
@@ -5522,7 +5603,7 @@
            target="_blank"
            rel="noopener">
 
-            <span class="ar">أرسل صورة التحويل</span>
+            <span class="ar">دز صورة التحويل</span>
             <span class="en">Send the screenshot</span>
 
             <svg viewBox="0 0 24 24"
@@ -5548,11 +5629,11 @@
                                     <span class="en">Join the Eraky family</span>
                                 </h2>
                                 <p>
-                                    <span class="ar">متاني رسالتك حتى نبدأ</span>
+                                    <span class="ar">أنتظر رسالتك حتى نبدي</span>
                                     <span class="en">Waiting for your message to get started</span>
                                 </p>
                                 <a class="btn primary" href="https://wa.me/9647716838495" target="_blank" rel="noopener">
-                                    <span class="ar">ابدأ على واتساب</span>
+                                    <span class="ar">تواصل عالواتساب</span>
                                     <span class="en">Start on WhatsApp</span>
                                 </a>
                             </div>
@@ -5606,7 +5687,7 @@
                                     </span>
                                     <span class="ct">
                                         <span class="k">
-                                            <span class="ar">إنستجرام</span>
+                                            <span class="ar">إنستغرام</span>
                                             <span class="en">Instagram</span>
                                         </span>
                                         <span class="v" dir="ltr">@mohammed_muslim_official</span>
@@ -5628,7 +5709,7 @@
                     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"></path>
                 </svg>
                 <span>
-                    <span class="ar">كلمني واتساب</span>
+                    <span class="ar">راسلني عالواتساب</span>
                     <span class="en">Chat on WhatsApp</span>
                 </span>
             </a>
@@ -5738,7 +5819,7 @@
                 "logos-18": "assets/img/slots/logos-18.webp",
                 "logos-19": "assets/img/slots/logos-19.webp",
                 "logos-20": "assets/img/slots/logos-20.webp",
-                "portrait": "assets/img/slots/Portrait.webp",
+                "portrait": "assets/img/Portrait.webp",
                 "social-01": "assets/img/slots/social-01.webp",
                 "social-02": "assets/img/slots/social-02.webp",
                 "social-03": "assets/img/slots/social-03.webp",
@@ -6224,7 +6305,7 @@
                         cover: ['غلاف', 'Cover'],
                         social: ['سوشيال', 'Social media'],
                         cert: ['شهادة تقدير', 'Certificate'],
-                        logo: ['لوجو', 'Logo']
+                        logo: ['شعار', 'Logo']
                     };
                     f.addEventListener('submit', function(e) {
                         e.preventDefault();
@@ -6239,11 +6320,11 @@
                             return String.fromCharCode(d.charCodeAt(0) - 1776 + 48)
                         });
                         if (!t) {
-                            err.textContent = L('اختار نوع التصميم', 'Please choose a design type');
+                            err.textContent = L('اختَر نوع التصميم', 'Please choose a design type');
                             return
                         }
                         if (!/^[0-9+\s-]{8,}$/.test(ph)) {
-                            err.textContent = L('اكتب رقم تليفون صحيح', 'Please enter a valid phone number');
+                            err.textContent = L('اكتب رقم موبايل صحيح', 'Please enter a valid phone number');
                             return
                         }
                         err.textContent = '';
@@ -6253,7 +6334,7 @@
                             if (v)
                                 lines.push(L(r[1], r[2]) + v);
                         });
-                        lines.push(L('رقم التليفون: ', 'Phone: ') + ph);
+                        lines.push(L('رقم الموبايل: ', 'Phone: ') + ph);
                         var a = f.oAddr.value.trim();
                         if (a)
                             lines.push(L('العنوان: ', 'Address: ') + a);
@@ -6275,7 +6356,7 @@
                         return;
                     function upd() {
                         var ar = document.documentElement.lang === 'ar';
-                        a.href = 'https://wa.me/9647716838495?text=' + encodeURIComponent(ar ? 'أهلاً استاذ محمد ، اريد أستفسر عن تصميم' : 'Hi Mohammed, I would like to ask about a design');
+                        a.href = 'https://wa.me/9647716838495?text=' + encodeURIComponent(ar ? 'هلا أستاذ محمد، أريد أستفسر عن تصميم' : 'Hi Mohammed, I would like to ask about a design');
                     }
                     upd();
                     try {
@@ -6325,6 +6406,26 @@
                 }
                 applyAll();
                 var subjectGalleryReady = loadSubjectGalleries();
+
+                /* Portfolio type switch: the subject gallery keeps its current filter. */
+                (function() {
+                    var buttons = document.querySelectorAll('#work [data-work-kind]');
+                    var covers = document.getElementById('work-covers');
+                    var notes = document.getElementById('work-notes');
+                    function select(kind) {
+                        covers.hidden = kind !== 'covers';
+                        notes.hidden = kind !== 'notes';
+                        buttons.forEach(function(b) {
+                            b.setAttribute('aria-pressed', b.getAttribute('data-work-kind') === kind ? 'true' : 'false');
+                        });
+                    }
+                    buttons.forEach(function(b) {
+                        b.addEventListener('click', function() { select(b.getAttribute('data-work-kind')); });
+                    });
+                    document.querySelectorAll('a[href="#work"]').forEach(function(a) {
+                        a.addEventListener('click', function() { select('covers'); });
+                    });
+                })();
 
                 /* filter chips */
                 var chips = document.querySelectorAll('.chip')
@@ -6758,7 +6859,7 @@
                             return;
                         sessionStorage.setItem('eraky_seen', '1')
                     } catch (e) {}
-                    var LOGO = "assets/img/slots/portrait.webp";
+                    var LOGO = "assets/img/Portrait.webp";
                     var root = document.documentElement;
                     root.classList.add('ldr-on');
                     var d = document.createElement('div');
@@ -6934,7 +7035,7 @@
                     box.appendChild(tag);
                     var cap = document.createElement('div');
                     cap.className = 'wall-cap';
-                    cap.innerHTML = '<div><h3 class="wall-h"><span class="ar">شغلي <b>بيتكلم</b></span><span class="en">MY WORK <b>SPEAKS</b></span></h3></div>' + '<div class="wall-n"><div><strong>400+</strong><span><span class="ar">غلاف ملزمة</span><span class="en">Book Covers</span></span></div></div>' + '<a class="btn primary wall-cta" href="#work"><span class="ar">شاهد كل الأعمال</span><span class="en">See all work</span></a>';
+                    cap.innerHTML = '<div><h3 class="wall-h"><span class="ar">شغلي <b>يحچي</b></span><span class="en">MY WORK <b>SPEAKS</b></span></h3></div>' + '<div class="wall-n"><div><strong>400+</strong><span><span class="ar">غلاف ملزمة</span><span class="en">Book Covers</span></span></div></div>' + '<a class="btn primary wall-cta" href="#work"><span class="ar">شاهد كل الأعمال</span><span class="en">See all work</span></a>';
                     box.appendChild(cap);
                     var raf = 0
                       , px = 0
