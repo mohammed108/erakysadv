@@ -4877,7 +4877,50 @@
 #reviews .tr-status { min-height: 1.2em; color: var(--muted); line-height: 1.6; font-size: .9rem; margin: 0; }
 #reviews .tr-status[data-kind="success"] { color: var(--accent-text); }
 #reviews .tr-status[data-kind="error"] { color: var(--fg); }
-#reviews .tr-more { justify-self: start; }
+#reviews .tr-more { justify-self: stretch; justify-content: center; width: 100%; min-height: 48px; font: inherit; font-weight: 700; }
+#reviews .tr-summary {
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px;
+    color: var(--muted); background: var(--bg2); font-size: .9rem;
+}
+#reviews .tr-summary-score { color: var(--accent-text); font-size: 1.25rem; font-weight: 800; direction: ltr; white-space: nowrap; }
+#reviews .tr-preview, #reviews .tr-dialog-list { display: grid; gap: 12px; min-width: 0; }
+#reviews .tr-preview:empty, #reviews .tr-dialog-list:empty { display: none; }
+#reviews .tr-preview .tr-card { padding: 18px 20px; }
+#reviews .tr-dialog {
+    position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+    width: min(720px, calc(100% - 24px)); max-width: calc(100% - 24px);
+    max-height: 86vh; max-height: 86dvh;
+    padding: 0; border: 1px solid var(--accent);
+    border-radius: 22px; background: var(--bg); color: var(--fg);
+    box-shadow: 0 24px 100px rgba(0,0,0,.55); overflow: hidden;
+}
+#reviews .tr-dialog:not([open]) { display: none; }
+#reviews .tr-dialog[open] { display: flex; flex-direction: column; }
+html:has(#tr-dialog[open]) { overflow: hidden; }
+#reviews .tr-dialog::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(4px); }
+#reviews .tr-dialog-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--bg2); flex-shrink: 0;
+}
+#reviews .tr-dialog-title { color: var(--fg); font-size: clamp(1.05rem,3vw,1.4rem); margin: 0; }
+#reviews .tr-dialog-close {
+    box-sizing: border-box; display: grid; place-items: center; flex: 0 0 40px;
+    width: 40px; height: 40px; padding: 0; border: 1px solid var(--line);
+    border-radius: 50%; background: var(--bg); color: var(--fg); font-size: 1.55rem;
+    line-height: 1; cursor: pointer;
+}
+#reviews .tr-dialog-body {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    display: grid; gap: 14px; padding: 16px 20px 20px; -webkit-overflow-scrolling: touch;
+}
+#reviews .tr-dialog-status { margin: 0; text-align: center; color: var(--muted); }
+#reviews .tr-dialog-close:focus-visible, #reviews .tr-more:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+@media(max-width: 760px) {
+    #reviews .tr-dialog-head { padding: 12px 14px; }
+    #reviews .tr-dialog-body { padding: 12px 14px 16px; }
+    #reviews .tr-preview .tr-card { padding: 16px; }
+}
 @media(max-width: 760px) {
     #reviews .tr-layout { grid-template-columns: minmax(0,1fr); }
     #reviews .tr-form { grid-row: 2; }
@@ -5211,8 +5254,13 @@
                         </div>
                         <div class="tr-layout">
                             <div class="tr-list" id="tr-list" aria-live="polite" aria-busy="false">
+                                <div class="tr-summary" id="tr-summary" hidden>
+                                    <strong class="tr-summary-score" id="tr-summary-score"></strong>
+                                    <span id="tr-summary-count"></span>
+                                </div>
                                 <p class="tr-empty" id="tr-empty"><span class="ar">قريباً، آراء الأساتذة وتجاربهم وياي.</span><span class="en">Teacher reviews coming soon.</span></p>
-                                <button type="button" class="btn tr-more" id="tr-more" hidden><span class="ar">عرض المزيد</span><span class="en">Show more</span></button>
+                                <div class="tr-preview" id="tr-preview"></div>
+                                <button type="button" class="btn tr-more" id="tr-more" aria-haspopup="dialog" aria-controls="tr-dialog" hidden><span class="ar">عرض جميع التقييمات</span><span class="en">View all reviews</span></button>
                             </div>
                             <form id="tr-form" class="tr-form">
                                 <h3><span class="ar">شاركنا تجربتك</span><span class="en">Share your experience</span></h3>
@@ -5247,6 +5295,17 @@
                                 <p id="tr-status" class="tr-status" role="status" aria-live="polite"></p>
                             </form>
                         </div>
+                        <dialog class="tr-dialog" id="tr-dialog" aria-labelledby="tr-dialog-title">
+                            <div class="tr-dialog-head">
+                                <h3 class="tr-dialog-title" id="tr-dialog-title"><span class="ar">جميع التقييمات</span><span class="en">All reviews</span></h3>
+                                <button type="button" class="tr-dialog-close" id="tr-dialog-close" aria-label="إغلاق / Close" autofocus>×</button>
+                            </div>
+                            <div class="tr-dialog-body">
+                                <div class="tr-dialog-list" id="tr-dialog-list" aria-busy="false"></div>
+                                <p class="tr-dialog-status" id="tr-dialog-status" role="status" hidden></p>
+                                <button type="button" class="btn tr-more" id="tr-dialog-more" hidden><span class="ar">عرض المزيد</span><span class="en">Load more</span></button>
+                            </div>
+                        </dialog>
                     </section>
                     <section id="process">
                         <div class="sec-head">
@@ -7721,7 +7780,16 @@
     var list = document.getElementById('tr-list');
     var empty = document.getElementById('tr-empty');
     var more = document.getElementById('tr-more');
-    if (!form || !list || !submit) return;
+    var preview = document.getElementById('tr-preview');
+    var summary = document.getElementById('tr-summary');
+    var summaryScore = document.getElementById('tr-summary-score');
+    var summaryCount = document.getElementById('tr-summary-count');
+    var dialog = document.getElementById('tr-dialog');
+    var dialogList = document.getElementById('tr-dialog-list');
+    var dialogStatus = document.getElementById('tr-dialog-status');
+    var dialogMore = document.getElementById('tr-dialog-more');
+    var dialogClose = document.getElementById('tr-dialog-close');
+    if (!form || !list || !submit || !preview || !dialog) return;
 
     function bilingual(element, ar, en) {
         var a = document.createElement('span');
@@ -7746,8 +7814,11 @@
     });
     markRating();
 
-    var offset = 0, loading = false, pageSize = 6;
-    function appendReview(row) {
+    var mobile = window.matchMedia('(max-width: 760px)');
+    var previewRows = [], previewLoading = false, previewError = false;
+    var dialogOffset = 0, dialogLoading = false, dialogHasMore = true, dialogStarted = false;
+    var dialogPageSize = 12;
+    function makeReview(row) {
         // Use textContent for all visitor-submitted data; no raw HTML is injected.
         var card = document.createElement('article'); card.className = 'tr-card';
         var head = document.createElement('div'); head.className = 'tr-card-head';
@@ -7762,37 +7833,123 @@
         stars.setAttribute('aria-label', rating + ' / 5');
         var body = document.createElement('p'); body.className = 'tr-comment'; body.dir = 'auto'; body.textContent = String(row.comment);
         card.append(head, stars, body);
-        list.insertBefore(card, more);
+        return card;
+    }
+    // Every review read still requires approval on the server (RLS).
+    async function readReviews(limit, offset, fields, order) {
+        var query = '?select=' + fields + '&approved=eq.true&order=' + order + '&limit=' + limit + '&offset=' + offset;
+        var result = await fetch(endpoint + query, { headers: { apikey: PUBLISHABLE_KEY }, cache: 'no-store' });
+        if (!result.ok) throw new Error('Review request failed');
+        var data = await result.json();
+        if (!Array.isArray(data)) throw new Error('Invalid review response');
+        return data;
+    }
+    var reviewFields = 'id,teacher_name,subject,rating,comment,created_at';
+    var reviewOrder = 'created_at.desc,id.desc';
+    function renderPreview() {
+        if (previewLoading || previewError) return;
+        var limit = mobile.matches ? 3 : 5;
+        preview.replaceChildren();
+        previewRows.slice(0, limit).forEach(function (row) { preview.append(makeReview(row)); });
+        empty.hidden = previewRows.length > 0;
+        more.hidden = previewRows.length <= limit;
+        more.setAttribute('aria-haspopup', 'dialog');
+        bilingual(more, 'عرض جميع التقييمات', 'View all reviews');
     }
     async function loadReviews() {
-        if (loading || !configured) return;
-        loading = true; more.disabled = true; list.setAttribute('aria-busy','true');
+        if (previewLoading || !configured) return;
+        previewLoading = true; previewError = false;
+        more.disabled = true; more.hidden = true;
+        list.setAttribute('aria-busy','true');
+        empty.hidden = false;
+        bilingual(empty, 'جاري تحميل الآراء…', 'Loading reviews…');
         try {
-            if (offset === 0) bilingual(empty, 'جاري تحميل الآراء…', 'Loading reviews…');
-            var query = '?select=id,teacher_name,subject,rating,comment,created_at&approved=eq.true&order=created_at.desc,id.desc&limit=' + (pageSize + 1) + '&offset=' + offset;
-            var result = await fetch(endpoint + query, { headers: { apikey: PUBLISHABLE_KEY }, cache: 'no-store' });
-            if (!result.ok) throw new Error('Review request failed');
-            var data = await result.json();
-            if (!Array.isArray(data)) throw new Error('Invalid review response');
-            if (!data.length && offset === 0) {
-                empty.hidden = false;
+            // Fetch one extra card to know whether the desktop list has more.
+            previewRows = await readReviews(6, 0, reviewFields, reviewOrder);
+            if (!previewRows.length) {
                 bilingual(empty, 'بعد ماكو تقييمات منشورة. كن أول أستاذ يشاركنا رأيه.', 'No published reviews yet. Be the first to share your experience.');
             }
-            var rows = data.slice(0, pageSize);
-            rows.forEach(appendReview);
-            if (rows.length) empty.hidden = true;
-            offset += rows.length; more.hidden = data.length <= pageSize;
         } catch (error) {
-            if (offset === 0) {
-                empty.hidden = false;
-                bilingual(empty, 'ما قدرنا نحمّل الآراء حالياً. جرّب مرة ثانية.', 'Reviews could not load. Please try again.');
-            }
+            previewError = true;
+            empty.hidden = false;
+            bilingual(empty, 'ما قدرنا نحمّل الآراء حالياً. جرّب مرة ثانية.', 'Reviews could not load. Please try again.');
             more.hidden = false;
+            more.removeAttribute('aria-haspopup');
+            bilingual(more, 'إعادة المحاولة', 'Try again');
         } finally {
-            loading = false; more.disabled = false; list.setAttribute('aria-busy','false');
+            previewLoading = false; more.disabled = false; list.setAttribute('aria-busy','false');
+            if (!previewError) renderPreview();
         }
     }
-    more.addEventListener('click', loadReviews);
+    // Calculate the true average of all published reviews, not just the preview.
+    // Only rating data are transferred; full comments are fetched when needed.
+    async function loadReviewSummary() {
+        try {
+            var count = 0, sum = 0, offset = 0, size = 500;
+            while (true) {
+                var ratings = await readReviews(size, offset, 'id,rating', 'id.asc');
+                ratings.forEach(function (row) {
+                    var rating = Number(row.rating);
+                    if (Number.isInteger(rating) && rating >= 1 && rating <= 5) { count++; sum += rating; }
+                });
+                if (ratings.length < size) break;
+                offset += ratings.length;
+            }
+            if (count > 0) {
+                summaryScore.textContent = '★ ' + (sum / count).toFixed(1) + ' / 5';
+                bilingual(summaryCount, 'من ' + count + ' تقييم منشور', 'From ' + count + ' published ' + (count === 1 ? 'review' : 'reviews'));
+                summary.hidden = false;
+            } else {
+                summary.hidden = true;
+            }
+        } catch (error) {
+            // A summary request failure must never hide working review cards.
+            summary.hidden = true;
+        }
+    }
+    async function loadDialogPage() {
+        if (dialogLoading || !dialogHasMore) return;
+        dialogLoading = true; dialogMore.disabled = true; dialogMore.hidden = true;
+        dialogList.setAttribute('aria-busy','true');
+        dialogStatus.hidden = false;
+        bilingual(dialogStatus, 'جاري تحميل التقييمات…', 'Loading reviews…');
+        try {
+            var data = await readReviews(dialogPageSize + 1, dialogOffset, reviewFields, reviewOrder);
+            var rows = data.slice(0, dialogPageSize);
+            rows.forEach(function (row) { dialogList.append(makeReview(row)); });
+            dialogOffset += rows.length;
+            dialogHasMore = data.length > dialogPageSize;
+            dialogStatus.hidden = dialogOffset > 0;
+            if (!dialogOffset) bilingual(dialogStatus, 'بعد ماكو تقييمات منشورة.', 'No published reviews yet.');
+            dialogMore.hidden = !dialogHasMore;
+            bilingual(dialogMore, 'عرض المزيد', 'Load more');
+        } catch (error) {
+            bilingual(dialogStatus, 'ما قدرنا نحمّل بقية التقييمات. جرّب مرة ثانية.', 'Could not load reviews. Please try again.');
+            dialogStatus.hidden = false; dialogMore.hidden = false;
+            bilingual(dialogMore, 'إعادة المحاولة', 'Try again');
+        } finally {
+            dialogLoading = false; dialogMore.disabled = false;
+            dialogList.setAttribute('aria-busy','false');
+        }
+    }
+    if (mobile.addEventListener) mobile.addEventListener('change', renderPreview);
+    else if (mobile.addListener) mobile.addListener(renderPreview);
+    more.addEventListener('click', function () {
+        if (previewError) { loadReviews(); loadReviewSummary(); return; }
+        if (dialog.open) return;
+        dialog.showModal();
+        if (!dialogStarted) { dialogStarted = true; loadDialogPage(); }
+    });
+    dialogMore.addEventListener('click', loadDialogPage);
+    dialogClose.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) return;
+        var rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+        if (!more.hidden) more.focus({preventScroll:true});
+    });
 
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
@@ -7824,6 +7981,7 @@
     if (configured) {
         submit.disabled = false;
         loadReviews();
+        loadReviewSummary();
     } else {
         // Preview remains safe until the actual backend is connected.
         setStatus('استقبال التقييمات راح يتفعّل قريباً.', 'Review submissions will be enabled soon.');
